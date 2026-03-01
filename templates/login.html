@@ -1,0 +1,14 @@
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/water.css@2/out/water.css">
+<h1>SkillMatch Portal</h1>
+<form action="/auth" method="POST">
+    <input type="text" name="name" placeholder="Name (for registration)">
+    <input type="email" name="email" placeholder="Email" required>
+    <input type="password" name="password" placeholder="Password" required>
+    <select name="role" id="r" onchange="document.getElementById('s').style.display = this.value=='student'?'block':'none'">
+        <option value="student">Student</option>
+        <option value="recruiter">Recruiter</option>
+    </select>
+    <div id="s"><input type="text" name="skills" placeholder="Skills (comma separated)"></div>
+    <button name="action" value="login">Login</button>
+    <button name="action" value="register" style="background: #444">Register</button>
+</form>
