@@ -1,0 +1,10 @@
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/water.css@2/out/water.css">
+<nav><b>Welcome, {{ session.name }}</b> | <a href="/logout">Logout</a></nav>
+<h1>Internship Matches</h1>
+{% for job in jobs %}
+<div style="border:1px solid #ccc; padding:15px; margin:10px 0; border-radius:8px">
+    <h3>{{ job.title }} <span style="float:right; color:#007bff">{{ job.score }}% Match</span></h3>
+    <p>Company: {{ job.company }} | Needs: {{ job.required_skills }}</p>
+    <a href="/apply/{{ job.id }}/{{ job.score }}"><button>Apply</button></a>
+</div>
+{% endfor %}

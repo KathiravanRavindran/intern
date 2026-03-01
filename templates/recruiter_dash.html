@@ -1,0 +1,16 @@
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/water.css@2/out/water.css">
+<nav><b>Recruiter Panel</b> | <a href="/logout">Logout</a></nav>
+<form action="/post_job" method="POST">
+    <h3>Post New Internship</h3>
+    <input type="text" name="title" placeholder="Job Title" required>
+    <input type="text" name="company" placeholder="Company Name" required>
+    <input type="text" name="skills" placeholder="Required Skills (comma separated)" required>
+    <button>Post Job</button>
+</form>
+<h2>Matching Candidates</h2>
+<table>
+    <tr><th>Student</th><th>Position</th><th>Score</th><th>Skills</th></tr>
+    {% for c in candidates %}
+    <tr><td>{{ c.s_name }}</td><td>{{ c.title }}</td><td><b>{{ c.score }}%</b></td><td>{{ c.skills }}</td></tr>
+    {% endfor %}
+</table>
